@@ -25,29 +25,50 @@ export type BadgeId =
   | "kind"
   | "lake";
 
-export type FallbackProp =
+export type SpriteKey =
   | "house"
-  | "person"
-  | "dog"
-  | "bird"
-  | "door"
-  | "map"
-  | "witch"
+  | "dorothy"
+  | "dorothyWinter"
+  | "dorothySwim"
+  | "toto"
+  | "totoSwim"
+  | "em"
+  | "birdPost"
   | "flower"
+  | "flowers"
+  | "door"
+  | "mapTorn"
+  | "mapGlinda"
+  | "glinda"
   | "city"
+  | "tornado"
   | "snowman"
+  | "cakeTable"
   | "doughnut"
-  | "lake";
+  | "lake"
+  | "adventureMap"
+  | "tree"
+  | "bunting"
+  | "glue";
+
+export type IdleMotion = "none" | "bob" | "sway" | "dance" | "spin" | "swim" | "flutter";
+export type ReactionMotion = "tilt" | "shake" | "hop" | "spin" | "fade" | "flap";
 
 export type Vector3Tuple = [number, number, number];
 
 export interface StoryProp {
   id: string;
-  asset: string;
-  fallback: FallbackProp;
+  sprite: SpriteKey;
   position: Vector3Tuple;
   rotation?: Vector3Tuple;
   scale?: number;
+  /** Lies flat on the page instead of popping up (lakes, maps). */
+  flat?: boolean;
+  idle?: IdleMotion;
+  /** Only pops up while this feedback card is open (comic reactions). */
+  showOn?: string;
+  /** Only stands up while this weather is showing (e.g. the Kansas tornado). */
+  onlyWeather?: Weather;
 }
 
 export interface SpokenLine {
@@ -74,6 +95,7 @@ export interface Feedback {
   message: string;
   emoji: string;
   audioKey: string;
+  reaction?: { prop: string; motion: ReactionMotion };
 }
 
 export interface Scene {
@@ -81,8 +103,10 @@ export interface Scene {
   chapter: string;
   title: string;
   caption: string;
+  lesson?: string;
   weather: Weather;
   dialogue: SpokenLine;
+  speaker?: { name: string; sprite: SpriteKey };
   guide: string;
   choices: Choice[];
   props: StoryProp[];
