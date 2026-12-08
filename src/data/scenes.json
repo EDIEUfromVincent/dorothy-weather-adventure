@@ -1,0 +1,155 @@
+{
+  "startScene": "home",
+  "badges": {
+    "wind": { "id": "wind", "emoji": "🌪️", "label": "Wind" },
+    "sun": { "id": "sun", "emoji": "☀️", "label": "Sun" },
+    "rain": { "id": "rain", "emoji": "🌧️", "label": "Rain" },
+    "color": { "id": "color", "emoji": "🎨", "label": "Color" },
+    "age": { "id": "age", "emoji": "🎂", "label": "Age" },
+    "thing": { "id": "thing", "emoji": "🧴", "label": "Things" },
+    "person": { "id": "person", "emoji": "👩‍🦰", "label": "Who" },
+    "dance": { "id": "dance", "emoji": "💃", "label": "Dance" },
+    "snow": { "id": "snow", "emoji": "❄️", "label": "Snow" },
+    "kind": { "id": "kind", "emoji": "💛", "label": "Kind" },
+    "lake": { "id": "lake", "emoji": "💧", "label": "Blue" }
+  },
+  "feedback": {
+    "color": { "id": "color", "title": "I don't know…", "message": "The flower is yellow. Look carefully!", "emoji": "🐦", "audioKey": "feedback_color" },
+    "age": { "id": "age", "title": "Almost!", "message": "Dorothy is nine years old.", "emoji": "🕰️", "audioKey": "feedback_age" },
+    "doughnut": { "id": "doughnut", "title": "Yum, yum!", "message": "Toto ate the doughnut. A doughnut cannot fix a map!", "emoji": "🐶", "audioKey": "feedback_doughnut" },
+    "eraser": { "id": "eraser", "title": "Oh, no!", "message": "The eraser made part of the map disappear!", "emoji": "😵‍💫", "audioKey": "feedback_eraser" },
+    "who": { "id": "who", "title": "Look again!", "message": "She is Glinda, the Good Witch.", "emoji": "🗺️", "audioKey": "feedback_who" },
+    "fly": { "id": "fly", "title": "No, I can't fly!", "message": "Dorothy flaps her arms, and everyone laughs.", "emoji": "🐥", "audioKey": "feedback_fly" }
+  },
+  "scenes": {
+    "home": {
+      "id": "home", "chapter": "CHAPTER 1 · KANSAS", "title": "A Windy Morning", "caption": "KANSAS · DOROTHY'S HOME", "weather": "windy",
+      "dialogue": { "text": "How's the weather?", "audioKey": "home_dialogue" },
+      "guide": "엠 아주머니에게 오늘 날씨를 영어로 말해 보세요.",
+      "choices": [
+        { "id": "windy", "label": "It's windy.", "guide": "바람이 불어요 · 원작 모험", "audioKey": "home_windy", "target": "oz", "weather": "windy", "badge": "wind", "pathLabel": "Kansas → Tornado" },
+        { "id": "sunny", "label": "It's sunny.", "guide": "화창해요 · 비밀의 들판", "audioKey": "home_sunny", "target": "sunColor", "weather": "sunny", "badge": "sun", "pathLabel": "Kansas → Sunny field" },
+        { "id": "raining", "label": "It's raining.", "guide": "비가 와요 · 마법 지도", "audioKey": "home_raining", "target": "rainItem", "weather": "raining", "badge": "rain", "pathLabel": "Kansas → Rainy house" }
+      ],
+      "props": [
+        { "id": "house", "asset": "/models/kansas-house.glb", "fallback": "house", "position": [-2.2, 0, 0.1], "scale": 0.95 },
+        { "id": "dorothy", "asset": "/models/dorothy.glb", "fallback": "person", "position": [0.2, 0, 0.2], "scale": 0.95 },
+        { "id": "toto", "asset": "/models/toto.glb", "fallback": "dog", "position": [1.7, 0, 0.3], "scale": 0.85 }
+      ]
+    },
+    "sunColor": {
+      "id": "sunColor", "chapter": "SECRET ROUTE A · LESSON 7", "title": "The Talking Bird", "caption": "THE SECRET FIELD · COLOR", "weather": "sunny",
+      "dialogue": { "text": "What color is the flower?", "audioKey": "sun_color_dialogue" }, "guide": "새가 가리키는 꽃의 색을 맞혀 비밀 문을 찾으세요.",
+      "choices": [
+        { "id": "yellow", "label": "It's yellow.", "guide": "노란색이에요", "audioKey": "sun_color_yellow", "target": "sunAge", "badge": "color" },
+        { "id": "pink", "label": "It's pink.", "guide": "분홍색이에요", "audioKey": "sun_color_pink", "feedbackId": "color" }
+      ],
+      "props": [
+        { "id": "door", "asset": "/models/secret-door.glb", "fallback": "door", "position": [-2.1, 0, 0.2] },
+        { "id": "bird", "asset": "/models/bird.glb", "fallback": "bird", "position": [1.6, 0.8, 0.2] },
+        { "id": "flower", "asset": "/models/yellow-flower.glb", "fallback": "flower", "position": [2.5, 0, 0.4], "scale": 1.2 }
+      ]
+    },
+    "sunAge": {
+      "id": "sunAge", "chapter": "SECRET ROUTE A · LESSON 9", "title": "The Door Knows Your Age", "caption": "THE SECRET FIELD · AGE", "weather": "sunny",
+      "dialogue": { "text": "How old are you?", "audioKey": "sun_age_dialogue" }, "guide": "문을 열려면 도로시의 나이를 정확히 말해야 해요.",
+      "choices": [
+        { "id": "nine", "label": "I'm nine years old.", "guide": "저는 아홉 살이에요", "audioKey": "sun_age_nine", "target": "oz", "badge": "age", "pathLabel": "Secret door → Oz" },
+        { "id": "ten", "label": "I'm ten years old.", "guide": "저는 열 살이에요", "audioKey": "sun_age_ten", "feedbackId": "age" }
+      ],
+      "props": [
+        { "id": "door", "asset": "/models/secret-door.glb", "fallback": "door", "position": [-1.4, 0, 0.2], "scale": 1.15 },
+        { "id": "dorothy", "asset": "/models/dorothy.glb", "fallback": "person", "position": [1.1, 0, 0.2] }
+      ]
+    },
+    "rainItem": {
+      "id": "rainItem", "chapter": "SECRET ROUTE B · LESSON 8", "title": "The Torn Magic Map", "caption": "INSIDE THE HOUSE · THINGS", "weather": "raining",
+      "dialogue": { "text": "Do you have glue?", "audioKey": "rain_item_dialogue" }, "guide": "찢어진 지도를 붙일 알맞은 물건을 건네주세요.",
+      "choices": [
+        { "id": "glue", "label": "Yes, I do. Here you are.", "guide": "풀을 건네기", "audioKey": "rain_item_glue", "target": "rainWho", "badge": "thing" },
+        { "id": "doughnut", "label": "Here is a doughnut!", "guide": "도넛을 건네기", "audioKey": "rain_item_doughnut", "feedbackId": "doughnut" },
+        { "id": "eraser", "label": "Here is an eraser!", "guide": "지우개를 건네기", "audioKey": "rain_item_eraser", "feedbackId": "eraser" }
+      ],
+      "props": [
+        { "id": "map", "asset": "/models/magic-map.glb", "fallback": "map", "position": [-0.6, 0.4, 0.2], "scale": 1.2 },
+        { "id": "em", "asset": "/models/aunt-em.glb", "fallback": "person", "position": [2.1, 0, 0.2] }
+      ]
+    },
+    "rainWho": {
+      "id": "rainWho", "chapter": "SECRET ROUTE B · LESSON 10", "title": "A Face on the Map", "caption": "THE MAGIC MAP · WHO", "weather": "sunny",
+      "dialogue": { "text": "Who is she?", "audioKey": "rain_who_dialogue" }, "guide": "붙여진 지도에서 나타난 사람을 알아맞혀 보세요.",
+      "choices": [
+        { "id": "glinda", "label": "She is Glinda.", "guide": "그녀는 글린다예요", "audioKey": "rain_who_glinda", "target": "oz", "badge": "person", "pathLabel": "Magic map → Oz" },
+        { "id": "toto", "label": "He is Toto.", "guide": "그는 토토예요", "audioKey": "rain_who_toto", "feedbackId": "who" }
+      ],
+      "props": [
+        { "id": "map", "asset": "/models/magic-map.glb", "fallback": "map", "position": [-0.8, 0.3, 0.2], "scale": 1.25 },
+        { "id": "glinda", "asset": "/models/glinda.glb", "fallback": "witch", "position": [1.8, 0, 0.2], "scale": 0.85 }
+      ]
+    },
+    "oz": {
+      "id": "oz", "chapter": "CHAPTER 2 · THE LAND OF OZ", "title": "Glinda the Good Witch", "caption": "MUNCHKINLAND · OZ", "weather": "sunny",
+      "dialogue": { "text": "It's beautiful! How's the weather?", "audioKey": "oz_dialogue" }, "guide": "글린다의 지팡이가 세 가지 날씨의 문을 열었어요.",
+      "choices": [
+        { "id": "sunny", "label": "It's sunny.", "guide": "꽃밭 댄스 파티", "audioKey": "oz_sunny", "target": "dance", "weather": "sunny", "badge": "sun", "pathLabel": "Oz → Flower party" },
+        { "id": "snowing", "label": "It's snowing.", "guide": "겨울 생일 파티", "audioKey": "oz_snowing", "target": "snow", "weather": "snowing", "badge": "snow", "pathLabel": "Oz → Snow party" },
+        { "id": "hot", "label": "It's hot.", "guide": "파란 호수 · 히든 루트", "audioKey": "oz_hot", "target": "lake", "weather": "hot", "badge": "lake", "pathLabel": "Oz → Blue lake" }
+      ],
+      "props": [
+        { "id": "city", "asset": "/models/emerald-city.glb", "fallback": "city", "position": [-2.1, 0, 0.3], "scale": 0.9 },
+        { "id": "glinda", "asset": "/models/glinda.glb", "fallback": "witch", "position": [1.6, 0, 0.2] },
+        { "id": "dorothy", "asset": "/models/dorothy.glb", "fallback": "person", "position": [0.1, 0, 0.35], "scale": 0.85 }
+      ]
+    },
+    "dance": {
+      "id": "dance", "chapter": "ENDING A · LESSON 6", "title": "The Flower Dance", "caption": "POPPY FIELD · DANCE", "weather": "sunny",
+      "dialogue": { "text": "Look at the pretty flowers! Can you dance?", "audioKey": "dance_dialogue" }, "guide": "도로시가 할 수 있는 행동을 골라 주세요.",
+      "choices": [
+        { "id": "dance", "label": "Yes, I can. I can dance!", "guide": "네, 춤출 수 있어요!", "audioKey": "dance_yes", "target": "ending", "badge": "dance", "pathLabel": "Happy ending · Dance" },
+        { "id": "fly", "label": "I can fly!", "guide": "저는 날 수 있어요!", "audioKey": "dance_fly", "feedbackId": "fly" }
+      ],
+      "props": [
+        { "id": "dorothy", "asset": "/models/dorothy-dance.glb", "fallback": "person", "position": [0, 0, 0.2] },
+        { "id": "flowers-left", "asset": "/models/flowers.glb", "fallback": "flower", "position": [-2.1, 0, 0.3], "scale": 1.4 },
+        { "id": "flowers-right", "asset": "/models/flowers.glb", "fallback": "flower", "position": [2.1, 0, 0.3], "scale": 1.4 }
+      ]
+    },
+    "snow": {
+      "id": "snow", "chapter": "ENDING B · LESSONS 6 & 9", "title": "The Snowy Birthday", "caption": "WINTER KINGDOM · PARTY", "weather": "snowing",
+      "dialogue": { "text": "It's cold! Can you skate?", "audioKey": "snow_dialogue" }, "guide": "어떤 대답이든 다정한 겨울 결말로 이어져요.",
+      "choices": [
+        { "id": "yes", "label": "Yes, I can.", "guide": "네, 탈 수 있어요", "audioKey": "snow_yes", "target": "ending", "badge": "snow", "pathLabel": "Happy Birthday · Skating" },
+        { "id": "no", "label": "No, I can't.", "guide": "아니요, 탈 수 없어요", "audioKey": "snow_no", "target": "ending", "badge": "kind", "pathLabel": "Warm ending · Walking" }
+      ],
+      "props": [
+        { "id": "snowman", "asset": "/models/snowman.glb", "fallback": "snowman", "position": [-1.8, 0, 0.2] },
+        { "id": "dorothy", "asset": "/models/dorothy-winter.glb", "fallback": "person", "position": [0.3, 0, 0.25] },
+        { "id": "doughnut", "asset": "/models/doughnut.glb", "fallback": "doughnut", "position": [2.1, 0.4, 0.2] }
+      ]
+    },
+    "lake": {
+      "id": "lake", "chapter": "HIDDEN ROUTE · REVIEW", "title": "The Blue Lake", "caption": "SAPPHIRE LAKE · SWIM", "weather": "hot",
+      "dialogue": { "text": "It's hot! Can you swim?", "audioKey": "lake_dialogue" }, "guide": "토토와 시원하게 헤엄친 뒤, 날씨를 다시 바꿔 보세요.",
+      "choices": [
+        { "id": "swim", "label": "Yes, I can. I can swim!", "guide": "파란 호수에서 수영하기", "audioKey": "lake_swim", "target": "oz", "badge": "lake" }
+      ],
+      "props": [
+        { "id": "lake", "asset": "/models/blue-lake.glb", "fallback": "lake", "position": [0, 0, 0], "scale": 1.4 },
+        { "id": "dorothy", "asset": "/models/dorothy-swim.glb", "fallback": "person", "position": [-0.4, 0, 0.2] },
+        { "id": "toto", "asset": "/models/toto-swim.glb", "fallback": "dog", "position": [1.4, 0, 0.2] }
+      ]
+    },
+    "ending": {
+      "id": "ending", "chapter": "THE END · MY ADVENTURE MAP", "title": "My Wonderful Journey", "caption": "MY MAGIC MAP · COMPLETE", "weather": "sunny", "ending": true,
+      "dialogue": { "text": "Well done! You found your way through Oz!", "audioKey": "ending_dialogue" }, "guide": "내가 지나온 길과 배운 표현이 마법 지도에 기록되었어요.",
+      "choices": [
+        { "id": "restart", "label": "Read Again", "guide": "처음부터 다른 날씨로 모험하기", "audioKey": "ending_restart", "restart": true }
+      ],
+      "props": [
+        { "id": "map", "asset": "/models/adventure-map.glb", "fallback": "map", "position": [0, 0.3, 0.2], "scale": 1.4 },
+        { "id": "city", "asset": "/models/emerald-city.glb", "fallback": "city", "position": [2.3, 0, 0.4], "scale": 0.7 },
+        { "id": "house", "asset": "/models/kansas-house.glb", "fallback": "house", "position": [-2.5, 0, 0.3], "scale": 0.7 }
+      ]
+    }
+  }
+}
